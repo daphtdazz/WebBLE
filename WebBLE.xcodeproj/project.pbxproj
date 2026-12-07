@@ -96,6 +96,27 @@
 		5A6721CD3087B8A8009FC529 /* AllowedDownloadBUD.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AllowedDownloadBUD.swift; sourceTree = "<group>"; };
 		5A699E7C30865DDD00AA5414 /* WebBLEBetterUserDefaults.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WebBLEBetterUserDefaults.swift; sourceTree = "<group>"; };
 		5A6BF67921F503DF0051EC98 /* WBPopUpPickerController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WBPopUpPickerController.swift; sourceTree = "<group>"; };
+		5A6F8DCB30C6C7D100B4F5A5 /* boot.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = boot.js; sourceTree = "<group>"; };
+		5A6F8DCC30C6C7D100B4F5A5 /* jasmine.css */ = {isa = PBXFileReference; lastKnownFileType = text.css; path = jasmine.css; sourceTree = "<group>"; };
+		5A6F8DCD30C6C7D100B4F5A5 /* jasmine.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = jasmine.js; sourceTree = "<group>"; };
+		5A6F8DCE30C6C7D100B4F5A5 /* jasmine-html.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "jasmine-html.js"; sourceTree = "<group>"; };
+		5A6F8DD030C6C7D100B4F5A5 /* basic-api.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "basic-api.js"; sourceTree = "<group>"; };
+		5A6F8DD130C6C7D100B4F5A5 /* filters.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = filters.js; sourceTree = "<group>"; };
+		5A6F8DD230C6C7D100B4F5A5 /* getPrimaryServices.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = getPrimaryServices.js; sourceTree = "<group>"; };
+		5A6F8DD330C6C7D100B4F5A5 /* reconnectGatt.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = reconnectGatt.js; sourceTree = "<group>"; };
+		5A6F8DD430C6C7D100B4F5A5 /* requestCamera.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = requestCamera.js; sourceTree = "<group>"; };
+		5A6F8DD530C6C7D100B4F5A5 /* requestDeviceCompoundFilter.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = requestDeviceCompoundFilter.js; sourceTree = "<group>"; };
+		5A6F8DD630C6C7D100B4F5A5 /* twoPucks.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = twoPucks.js; sourceTree = "<group>"; };
+		5A6F8DD730C6C7D100B4F5A5 /* writeValue.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = writeValue.js; sourceTree = "<group>"; };
+		5A6F8DD930C6C7D100B4F5A5 /* index.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = index.html; sourceTree = "<group>"; };
+		5A6F8DDA30C6C7D100B4F5A5 /* puck.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = puck.js; sourceTree = "<group>"; };
+		5A6F8DDB30C6C7D100B4F5A5 /* puck-utils.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "puck-utils.js"; sourceTree = "<group>"; };
+		5A6F8DDD30C6C7D100B4F5A5 /* availability.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = availability.html; sourceTree = "<group>"; };
+		5A6F8DDE30C6C7D100B4F5A5 /* index.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = index.md; sourceTree = "<group>"; };
+		5A6F8DDF30C6C7D100B4F5A5 /* jquery-1.12.0.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = "jquery-1.12.0.js"; sourceTree = "<group>"; };
+		5A6F8DE030C6C7D100B4F5A5 /* leopard.jpeg */ = {isa = PBXFileReference; lastKnownFileType = image.jpeg; path = leopard.jpeg; sourceTree = "<group>"; };
+		5A6F8DE130C6C7D100B4F5A5 /* logging.html */ = {isa = PBXFileReference; lastKnownFileType = text.html; path = logging.html; sourceTree = "<group>"; };
+		5A6F8DE230C6C7D100B4F5A5 /* utils.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = utils.js; sourceTree = "<group>"; };
 		5A7579E92151588B003F0CEA /* ConsoleViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleViewController.swift; sourceTree = "<group>"; };
 		5A7579EC2157907D003F0CEA /* ConsoleScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleScrollView.swift; sourceTree = "<group>"; };
 		5A7579EE21579E0E003F0CEA /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
@@ -236,6 +257,58 @@
 			path = Downloads;
 			sourceTree = "<group>";
 		};
+		5A6F8DCF30C6C7D100B4F5A5 /* jasmine-7.0.2 */ = {
+			isa = PBXGroup;
+			children = (
+				5A6F8DCB30C6C7D100B4F5A5 /* boot.js */,
+				5A6F8DCC30C6C7D100B4F5A5 /* jasmine.css */,
+				5A6F8DCD30C6C7D100B4F5A5 /* jasmine.js */,
+				5A6F8DCE30C6C7D100B4F5A5 /* jasmine-html.js */,
+			);
+			path = "jasmine-7.0.2";
+			sourceTree = "<group>";
+		};
+		5A6F8DD830C6C7D100B4F5A5 /* specs */ = {
+			isa = PBXGroup;
+			children = (
+				5A6F8DD030C6C7D100B4F5A5 /* basic-api.js */,
+				5A6F8DD130C6C7D100B4F5A5 /* filters.js */,
+				5A6F8DD230C6C7D100B4F5A5 /* getPrimaryServices.js */,
+				5A6F8DD330C6C7D100B4F5A5 /* reconnectGatt.js */,
+				5A6F8DD430C6C7D100B4F5A5 /* requestCamera.js */,
+				5A6F8DD530C6C7D100B4F5A5 /* requestDeviceCompoundFilter.js */,
+				5A6F8DD630C6C7D100B4F5A5 /* twoPucks.js */,
+				5A6F8DD730C6C7D100B4F5A5 /* writeValue.js */,
+			);
+			path = specs;
+			sourceTree = "<group>";
+		};
+		5A6F8DDC30C6C7D100B4F5A5 /* Puck.js */ = {
+			isa = PBXGroup;
+			children = (
+				5A6F8DD830C6C7D100B4F5A5 /* specs */,
+				5A6F8DD930C6C7D100B4F5A5 /* index.html */,
+				5A6F8DDA30C6C7D100B4F5A5 /* puck.js */,
+				5A6F8DDB30C6C7D100B4F5A5 /* puck-utils.js */,
+			);
+			path = Puck.js;
+			sourceTree = "<group>";
+		};
+		5A6F8DE330C6C7D100B4F5A5 /* DeviceTests */ = {
+			isa = PBXGroup;
+			children = (
+				5A6F8DCF30C6C7D100B4F5A5 /* jasmine-7.0.2 */,
+				5A6F8DDC30C6C7D100B4F5A5 /* Puck.js */,
+				5A6F8DDD30C6C7D100B4F5A5 /* availability.html */,
+				5A6F8DDE30C6C7D100B4F5A5 /* index.md */,
+				5A6F8DDF30C6C7D100B4F5A5 /* jquery-1.12.0.js */,
+				5A6F8DE030C6C7D100B4F5A5 /* leopard.jpeg */,
+				5A6F8DE130C6C7D100B4F5A5 /* logging.html */,
+				5A6F8DE230C6C7D100B4F5A5 /* utils.js */,
+			);
+			path = DeviceTests;
+			sourceTree = "<group>";
+		};
 		5AAF1C92306552EE00561C06 /* Utils */ = {
 			isa = PBXGroup;
 			children = (
@@ -301,6 +374,7 @@
 				5A233341230353E1008D9F03 /* WBCore */,
 				E44C18581A36203E00734F8B /* WebBLE */,
 				E44C186E1A36203E00734F8B /* BleBrowserTests */,
+				5A6F8DE330C6C7D100B4F5A5 /* DeviceTests */,
 				5AE7D33C3052E9D500F70EC7 /* git-hooks */,
 				5A437B6E3078F99300B028C8 /* Frameworks */,
 				E44C18571A36203E00734F8B /* Products */,
