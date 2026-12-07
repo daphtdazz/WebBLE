@@ -33,7 +33,7 @@
 
 ### Check User Activation
 
-- check result of `navigator.userActivation.isActive` run in the web view before starting scan and showing the picker.
+- check result of `navigator.userActivation.isActive` run in the web view before starting scan and showing the picker (see [docs](https://developer.mozilla.org/en-US/docs/Web/API/UserActivation)).
 
 
 ### Documentation
@@ -49,10 +49,11 @@ Webpage on greenparksoftware.co.uk link from toolbar
 ### Reconnections
 
 - `getDevices()` should return list of allowed devices for the realm
-- `.gatt.connect()` should work after `.gatt.disconnect()` if device is in range
+- ✅ `.gatt.connect()` should work after `.gatt.disconnect()` if device is in range
 - `device.forget()` to remove from storage
-- External ID of device should persist over reload, so probably a session UUIDv4 XORed with the internal device ID.
+- ✅ External ID of device should persist over reload, so probably a session UUIDv4 XORed with the internal device ID.
 - BluetoothPermissionStorage is passed to the various routines as the storage for allowed devices. It is different for each "current environment settings object", which is 1-to-1 with the global javascript object, i.e. the window. this is the "bluetooth" keyed extra permission data used for "powerful" features
+    - Partially implemented in that `WBManager` is now keyed by `realmID` which is generated in the JS runtime for a given page.
 - it should be usable by the Permissions API to query (and revoke access) for allowed devices following a reload see [here](https://bluetooth.spec.whatwg.org/#permission-api-integration). That would require the ID of the device to persist over a reload.
 - requestDevice *may* add a device to permission storage
 - `getDevices()` fetches devices from permission storage
