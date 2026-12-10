@@ -158,6 +158,10 @@ uk.co.greenparksoftware.wb = {};
   window.addEventListener('error', function (event) {
     consoleLog('error', `Uncaught error on ${event.filename || "<no filename>"}:${event.lineno || "<no lineno>"} – "${event.message}" ${event.error}`);
   });
+  window.addEventListener('unhandledrejection', function (event) {
+    let { promise, reason } = event;
+    consoleLog('error', `Unhandled promise rejection ${reason}`);
+  });
 })();
 
 (function () {

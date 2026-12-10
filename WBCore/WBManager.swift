@@ -172,7 +172,9 @@ open class WBManager: NSObject, CBCentralManagerDelegate,
             return
         }
 
-        NSLog("New peripheral \(peripheral.name ?? "<no name>") discovered")
+        NSLog(
+            "New peripheral \(peripheral.name ?? "<no name>") \(peripheral.identifier) discovered"
+        )
         let device = WBDevice(
             peripheral: peripheral,
             advertisementData: advertisementData,

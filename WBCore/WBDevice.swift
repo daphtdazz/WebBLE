@@ -198,7 +198,7 @@ open class WBDevice: NSObject, JSHandlerCompatible, CBPeripheralDelegate {
 
     // MARK: - Properties
     let debug = false
-    var deviceId: UUID // generated ID used instead of internal iOS name
+    var deviceId: UUID  // generated ID used instead of internal iOS name
     var peripheral: CBPeripheral
     var adData: BluetoothAdvertisingData
     var name: String? {
