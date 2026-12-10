@@ -32,7 +32,7 @@ async function progressTest(msg) {
       setNextAction('...');
       resolve();
     });
-    setNextAction(msg ? `Hit Progress test for "${msg}"` : 'Hit "Progress test"');
+      setNextAction(msg || 'Hit "Progress test"');
   });
 }
 
@@ -45,16 +45,20 @@ async function getConnectedDevice(msg, options) {
 
   setNextAction(msg);
   const device = await navigator.bluetooth.requestDevice(options);
-  setNextAction('...');
+  setNextAction('connecting to gatt...');
   await device.gatt.connect();
+  setNextAction('...');
   return device;
 }
 
-async function getConnectedPuck(msg) {
-  return await getConnectedDevice(msg, {
-    filters: [{
-      namePrefix: 'Puck.js',
-      services: [NORDIC_SERVICE]
-    }]
-  });
+function chunkString(str, length) {
+  let result = [];
+  for (let ii = 0; ii < str.length; ii += length) {
+    result.push(str.slice(ii, ii + length));
+  }
+  return result;
+}
+
+async function sleep(ms) {
+  await new Promise((resolve) => setTimeout(resolve, ms));
 }

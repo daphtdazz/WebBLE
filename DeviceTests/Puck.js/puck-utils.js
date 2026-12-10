@@ -1,11 +1,22 @@
 const {
   clearCachedPucks,
+  getConnectedPuck,
   getPuckForTesting,
+  safePuckWrite,
   tidyPuckForTesting,
 } = (() => {
 
   let reusablePucks = [];
   let inUsePucks = [];
+
+  async function getConnectedPuck(msg) {
+    return await getConnectedDevice(msg, {
+      filters: [{
+        namePrefix: 'Puck.js',
+        services: [NORDIC_SERVICE]
+      }]
+    });
+  }
 
   async function getPuckForTesting(msg) {
     let puck;
@@ -32,8 +43,8 @@ const {
     let output = '';
     let waiter;
     function charNotification(event) {
-      console
-      output += ab2str(event.target.value.buffer);
+      let text = ab2str(event.target.value.buffer);
+      output += text;
       if (waiter) {
         waiter();
       }
@@ -54,9 +65,7 @@ const {
 
     rxChar.addEventListener('characteristicvaluechanged', charNotification);
     await rxChar.startNotifications();
-
-    // check we're echoing
-    await txChar.writeValue(str2ab('echo(true);\n'));
+    await safePuckWrite(txChar, '\n');
     await waitFor('\n>$');
 
     return { txChar, puck, waitFor };
@@ -77,5 +86,13 @@ const {
     reusablePucks = [];
   }
 
-  return { clearCachedPucks, getPuckForTesting, tidyPuckForTesting };
+  async function safePuckWrite(puckChar, msg) {
+    for (let chunk of chunkString(msg, 20)) {
+      await puckChar.writeValue(str2ab(chunk));
+    }
+  }
+
+  return {
+    clearCachedPucks, getConnectedPuck, getPuckForTesting, safePuckWrite, tidyPuckForTesting
+  };
 })();
