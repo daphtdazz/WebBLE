@@ -58,4 +58,5 @@
     }
   };
   wbutils.mixin(wb.BluetoothDevice, wbutils.EventTarget);
+  wbutils.EventTarget.defineEventHandlerAttributes(wb.BluetoothDevice, ['gattserverdisconnected']);
 })();

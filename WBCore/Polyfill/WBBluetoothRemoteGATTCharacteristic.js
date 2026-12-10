@@ -97,5 +97,6 @@
     }
   };
   wbutils.mixin(BluetoothRemoteGATTCharacteristic, wbutils.EventTarget);
+  wbutils.EventTarget.defineEventHandlerAttributes(BluetoothRemoteGATTCharacteristic, ['characteristicvaluechanged']);
   wb.BluetoothRemoteGATTCharacteristic = BluetoothRemoteGATTCharacteristic;
 })();
