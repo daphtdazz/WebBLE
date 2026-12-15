@@ -1,0 +1,30 @@
+<!DOCTYPE HTML PUBLIC "-//W3C//DTD HTML 4.0 Strict//EN">
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <script src="../jasmine-7.0.2/jasmine.js"></script>
+    <script src="../jasmine-7.0.2/jasmine-html.js"></script>
+    <script src="../jasmine-7.0.2/boot.js"></script>
+    <script src="../jquery-1.12.0.js"></script>
+    <script src="../utils.js"></script>
+    <script src="hrm-utils.js"></script>
+    <script src="specs/heartRateNotifications.js"></script>
+
+    <link rel="stylesheet" type="text/css" href="../jasmine-7.0.2/jasmine.css">
+</head>
+<body>
+    <div><a href="..">Up ⬆️</a></div>
+    <h1>Heart rate monitor test page</h1>
+    <p>
+        Works with any sensor exposing the standard Heart Rate service (0x180D), e.g. a
+        Coospo HW9. Most sensors only send measurements while being worn, so put it on
+        and disconnect it from any other apps before starting.
+    </p>
+    <h2 id="next-action">...</h2>
+    <div id="test-events"></div>
+    <p>
+        <button id="progress-test">Progress test</button>
+    </p>
+</body>
+</html>
