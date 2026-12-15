@@ -53,3 +53,24 @@ describe('Filters-1.3.0', function () {
         ).catch(exc => expect(`${exc}`).not.toBeDefined()).then(complete);
     });
 });
+
+describe('Filters-services', function () {
+    "use strict";
+
+    beforeEach(() => {
+        clearNextAction();
+    });
+
+    it('should not find a puck when a filter needs a service it does not advertise', function (complete) {
+        // A puck advertises the Nordic UART service but not the battery service, and a device
+        // must have all of a filter's services to match it.
+        setNextAction(
+            'Power up a puck (not connected to anything), you should not see it appear, so cancel'
+        );
+        navigator.bluetooth.requestDevice({ filters: [
+            {services: [NORDIC_SERVICE, 'battery_service']},
+        ] }).then(
+            dev => expect('path').toEqual('invalid'),
+        ).catch(exc => expect(`${exc}`).toMatch(/User cancelled/)).then(complete);
+    }, 30000);
+});

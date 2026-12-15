@@ -162,10 +162,21 @@ open class WBManager: NSObject, CBCentralManagerDelegate,
         rssi RSSI: NSNumber
     ) {
 
-        if let filters = self.filters,
-            !self._peripheral(peripheral, isIncludedBy: filters)
-        {
-            return
+        if let filters = self.filters {
+            // The scan finds devices advertising any of the filters' services, but as per the
+            // spec a device must have all the services of at least one filter.
+            let advertisedServices = Set(
+                (advertisementData[CBAdvertisementDataServiceUUIDsKey] as? [CBUUID] ?? [])
+                    + (advertisementData[CBAdvertisementDataOverflowServiceUUIDsKey] as? [CBUUID]
+                        ?? [])
+            )
+            guard
+                filters.contains(where: {
+                    self._peripheral(peripheral, withServices: advertisedServices, matches: $0)
+                })
+            else {
+                return
+            }
         }
 
         self._addPickerDevice(
@@ -361,21 +372,17 @@ open class WBManager: NSObject, CBCentralManagerDelegate,
         centralManager.scanForPeripherals(withServices: nil, options: nil)
     }
     func scanForPeripherals(with filters: [[String: AnyObject]]) {
-        let services = filters.reduce(
-            [String](),
-            {
-                (currReduction, nextValue) in
-                if let nextServices = nextValue["services"] as? [String] {
-                    return currReduction + nextServices
-                }
-                return currReduction
-            }
-        )
+        let servicesPerFilter = filters.map { $0["services"] as? [String] ?? [] }
 
-        let servicesCBUUID = self._convertServicesListToCBUUID(services)
+        // A filter without services can match a device advertising anything, so in that case
+        // we have to scan for everything and rely on the filtering in didDiscover.
+        let servicesCBUUID =
+            servicesPerFilter.contains(where: \.isEmpty)
+            ? nil
+            : self._convertServicesListToCBUUID(servicesPerFilter.flatMap { $0 })
 
         if self.debug {
-            NSLog("Scanning for peripherals... (services: \(servicesCBUUID))")
+            NSLog("Scanning for peripherals... (services: \(servicesCBUUID?.description ?? "all"))")
         }
 
         self._clearPickerView()
@@ -418,7 +425,8 @@ open class WBManager: NSObject, CBCentralManagerDelegate,
             // As per the spec a peripheral must have all of a filter's services to match it. A
             // filter without services can only have found it via the optional services.
             let matchesAFilter = zip(filters, requiredServicesPerFilter).contains {
-                filter, requiredServices in
+                filter,
+                requiredServices in
                 let servicesMatch =
                     requiredServices.isEmpty
                     ? !services.isDisjoint(with: optionalServices)
@@ -492,6 +500,20 @@ open class WBManager: NSObject, CBCentralManagerDelegate,
             }
             return CBUUID(nsuuid: uuid)
         }.filter { $0 != nil }.map { $0! }
+    }
+
+    /// Whether a peripheral with the given services matches a single filter, i.e. has all of the
+    /// filter's services, and its name and namePrefix if specified.
+    private func _peripheral(
+        _ peripheral: CBPeripheral,
+        withServices services: Set<CBUUID>,
+        matches filter: [String: AnyObject]
+    ) -> Bool {
+        let requiredServices = Set(
+            self._convertServicesListToCBUUID(filter["services"] as? [String] ?? [])
+        )
+        return requiredServices.isSubset(of: services)
+            && self._peripheral(peripheral, isIncludedBy: [filter])
     }
 
     private func _peripheral(
