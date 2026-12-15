@@ -171,8 +171,10 @@ class WebBLEViewController:
 
     // MARK: - Console control
     func addConsoleCVC(_ consoleCVC: ConsoleContainerViewController) {
+        let view = self.view!
+        let extraBarsViewIndex = view.subviews.firstIndex(of: self.extraShowBarsView)!
         self.addChild(consoleCVC)
-        self.view!.addSubview(consoleCVC.view!)
+        view.insertSubview(consoleCVC.view!, at: extraBarsViewIndex)
         consoleCVC.wbLogManager = self.webViewController.logManager
         BUD.consoleOpen = true
         NSLog("Console CVC added")
