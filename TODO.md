@@ -38,12 +38,13 @@
 
 ### Documentation
 
-Webpage on greenparksoftware.co.uk link from toolbar
+Manual / documentation webpage on greenparksoftware.co.uk should be linked from the toolbar. This will include:
 
 - how to show the address / tool bar when they hide (tap top / bottom of the screen)
 - how to show the console (double tap two fingers / tap on toolbar button)
 - how to hide it (double tap on the divider)
 - how to force refresh
+- devices already connected to iOS (by the system or another app, e.g. a Bangle.js using ANCS) don't advertise, so can only be offered by `requestDevice()` if the page names one of their services, either in a filter's `services` or in `optionalServices` (for name-only filters and `acceptAllDevices`). iOS also has to have already discovered that service on the device. See [#49](https://github.com/daphtdazz/WebBLE/issues/49).
 
 
 ### Reconnections

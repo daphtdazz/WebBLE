@@ -317,6 +317,13 @@ open class WBDevice: NSObject, JSHandlerCompatible, CBPeripheralDelegate {
                 NSLog("Connecting to GATT on device \(self)")
             }
 
+            // CoreBluetooth won't report didConnect again for a peripheral we're already
+            // connected to, which happens if the page re-requests a device it is using.
+            guard self.peripheral.state != .connected else {
+                transaction.resolveAsSuccess()
+                return
+            }
+
             man.centralManager.connect(self.peripheral)
             // async, so save transaction to resolve when connected
             transaction.addCompletionHandler({
