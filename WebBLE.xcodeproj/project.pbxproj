@@ -121,6 +121,8 @@
 		5A7579EC2157907D003F0CEA /* ConsoleScrollView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleScrollView.swift; sourceTree = "<group>"; };
 		5A7579EE21579E0E003F0CEA /* ConsoleView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ConsoleView.swift; sourceTree = "<group>"; };
 		5A85B9F41E2946DE00E0B718 /* BookmarksViewController.swift */ = {isa = PBXFileReference; fileEncoding = 4; lastKnownFileType = sourcecode.swift; path = BookmarksViewController.swift; sourceTree = "<group>"; };
+		5A8AC39F30D1639D0086AAEB /* alreadyConnected.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = alreadyConnected.js; sourceTree = "<group>"; };
+		5A8AC3A330D1639D0086AAEB /* notifyingChar.js */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.javascript; path = notifyingChar.js; sourceTree = "<group>"; };
 		5A8FD3FB233966050032DCE7 /* Console.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = Console.storyboard; sourceTree = "<group>"; };
 		5A8FD3FD233973710032DCE7 /* WBCore.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = WBCore.storyboard; sourceTree = "<group>"; };
 		5A8FD3FF23397ED80032DCE7 /* WBWebViewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WBWebViewController.swift; sourceTree = "<group>"; };
@@ -279,6 +281,8 @@
 				5A6F8DD530C6C7D100B4F5A5 /* requestDeviceCompoundFilter.js */,
 				5A6F8DD630C6C7D100B4F5A5 /* twoPucks.js */,
 				5A6F8DD730C6C7D100B4F5A5 /* writeValue.js */,
+				5A8AC39F30D1639D0086AAEB /* alreadyConnected.js */,
+				5A8AC3A330D1639D0086AAEB /* notifyingChar.js */,
 			);
 			path = specs;
 			sourceTree = "<group>";

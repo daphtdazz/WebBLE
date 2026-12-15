@@ -3,7 +3,7 @@ describe('a notifying characteristic', function () {
 
   afterEach(tidyPuckForTesting);
 
-  fit('should be programmable and produce notifications', async function () {
+  it('should be programmable and produce notifications', async function () {
     const { rxChar, txChar, puck, waitFor } = await getPuckForTesting();
     let notifyingCharProgram = `\
 // On the Puck.

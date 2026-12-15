@@ -61,13 +61,19 @@
     }
     let acceptAllDevices = requestDeviceOptions.acceptAllDevices;
     let filters = requestDeviceOptions.filters;
+    // Native only uses these to find devices that are already connected to the system, since
+    // iOS will only list those if we give it services to match on.
+    let optionalServices = Array.prototype.map.call(
+      requestDeviceOptions.optionalServices || [],
+      (service) => window.BluetoothUUID.getService(service)
+    );
     let requestDevicePromise;
     if (acceptAllDevices) {
       if (filters && filters.length > 0) {
         throw new TypeError('acceptAllDevices was true but filters was not empty');
       }
       requestDevicePromise = native.sendMessage(
-        'requestDevice', {data: {acceptAllDevices: true}}
+        'requestDevice', {data: {acceptAllDevices: true, optionalServices}}
       );
     } else {
       if (!filters || filters.length === 0) {
@@ -80,13 +86,7 @@
       }
       let validatedDeviceOptions = {};
       validatedDeviceOptions.filters = filters;
-
-      // Optional services not yet supported.
-      // let optionalServices = requestDeviceOptions.optionalServices;
-      // if (optionalServices) {
-      //     optionalServices = optionalServices.services.map(window.BluetoothUUID.getService);
-      //     validatedDeviceOptions.optionalServices = optionalServices;
-      // }
+      validatedDeviceOptions.optionalServices = optionalServices;
       requestDevicePromise = native.sendMessage(
         'requestDevice',
         {data: validatedDeviceOptions}
